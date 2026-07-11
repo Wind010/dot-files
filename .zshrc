@@ -1,4 +1,10 @@
 
+# SSH agent (keychain: pacman -S keychain / brew install keychain)
+# Caches passphrase across shells/logins until reboot or `keychain --clear`
+if command -v keychain >/dev/null 2>&1; then
+    eval "$(keychain --eval --quiet ~/.ssh/github/id_ed25519)"
+fi
+
 # GO
 export PATH="$HOME/go/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
