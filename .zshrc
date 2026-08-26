@@ -1,9 +1,5 @@
-
 # GO
 export PATH="$HOME/go/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/wind/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 
 # Secrets
@@ -122,5 +118,4 @@ zinit snippet OMZP::eza    # ls replacement with icons/git status
 
 # Atuin - synced shell history (load last)
 eval "$(atuin init zsh)" # Installed from Homebrew
-
-
+export PATH="/opt/homebrew/bin:$PATH"

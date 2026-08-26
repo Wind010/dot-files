@@ -90,8 +90,6 @@
         "commands": ["editor.action.selectAll"]
     }
 ],
-"gitlens.ai.model": "vscode",
-"gitlens.ai.vscode.model": "copilot:gpt-4.1",
 "[jsonc]": {
     "editor.defaultFormatter": "vscode.json-language-features"
 },
@@ -103,15 +101,27 @@
     "scminput": false
 },
 "cSpell.userWords": [
+    "agentic",
+    "decisioning",
+    "frontends",
     "Kadane's",
     "Supabase"
 ],
 "claudeCode.preferredLocation": "panel",
-"chat.viewSessions.orientation": "stacked",
 "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
 },
 "chat.tools.terminal.autoApprove": {
     "graphify": true
 },
+"chat.tools.urls.autoApprove": {
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true,
+    "https://berti.dev": {
+        "approveRequest": true,
+        "approveResponse": false
+    }
+},
+"liveServer.settings.donotShowInfoMsg": true,
+"chat.viewSessions.orientation": "stacked",
 }
