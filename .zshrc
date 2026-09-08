@@ -8,6 +8,7 @@ fi
 # GO
 export PATH="$HOME/go/bin:$PATH"
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
+export PATH="/home/wind/.cargo/bin:$PATH"
 
 # Secrets
 if [ -f "$HOME/.secrets" ]; then
@@ -126,3 +127,6 @@ zinit snippet OMZP::eza    # ls replacement with icons/git status
 # Atuin - synced shell history (load last)
 eval "$(atuin init zsh)" # Installed from Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
+eval "$(atuin init zsh)" # Installed from Homebrew or Pacman
+
+

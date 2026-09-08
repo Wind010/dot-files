@@ -124,4 +124,5 @@
 },
 "liveServer.settings.donotShowInfoMsg": true,
 "chat.viewSessions.orientation": "stacked",
+"python.defaultInterpreterPath": "/home/wind/git/htb/Cohort/shell/.venv",
 }
