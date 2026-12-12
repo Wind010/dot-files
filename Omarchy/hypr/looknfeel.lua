@@ -38,6 +38,13 @@ hl.config({
 -- })
 
 -- https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/
+-- Two columns fill the screen edge to edge (Omarchy default 0.49 leaves side gaps).
+hl.config({
+  scrolling = {
+    column_width = 0.5,
+  },
+})
+
 -- hl.config({
 --   scrolling = {
 --     -- See only one column per screen instead of two.
