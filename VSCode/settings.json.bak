@@ -1,0 +1,204 @@
+{
+  "[dockercompose]": {
+    "editor.autoIndent": "advanced"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[yaml]": {
+    "editor.autoIndent": "advanced"
+  },
+  "cSpell.userWords": [
+    "agentic",
+    "decisioning",
+    "frontends",
+    "Kadane's",
+    "Supabase"
+  ],
+  "chat.mcp.access": "all",
+  "chat.tools.terminal.autoApprove": {
+    "graphify": true
+  },
+  "chat.tools.urls.autoApprove": {
+    "https://berti.dev": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true
+  },
+  "chat.viewSessions.orientation": "stacked",
+  "claudeCode.preferredLocation": "panel",
+  "editor.inlineSuggest.enabled": true,
+  "github.copilot.chat.planAgent.additionalTools": [
+    "lean-ctx_ctx_read",
+    "lean-ctx_ctx_search",
+    "lean-ctx_ctx_tree",
+    "lean-ctx_ctx_overview",
+    "lean-ctx_ctx_plan",
+    "lean-ctx_ctx_metrics",
+    "lean-ctx_ctx_compress",
+    "lean-ctx_ctx_session",
+    "lean-ctx_ctx_knowledge",
+    "lean-ctx_ctx_graph",
+    "lean-ctx_ctx_retrieve",
+    "lean-ctx_ctx_provider"
+  ],
+  "github.copilot.enable": {
+    "*": false,
+    "markdown": false,
+    "plaintext": false,
+    "scminput": false
+  },
+  "liveServer.settings.donotShowInfoMsg": true,
+  "php.debug.executablePath": "C:\\Program Files\\php-8.4.11",
+  "python.defaultInterpreterPath": "/home/wind/git/htb/Cohort/shell/.venv",
+  "python.terminal.activateEnvironment": false,
+  "remote.autoForwardPortsSource": "hybrid",
+  "terminal.integrated.env.windows": {
+    "PYTHONPATH": "${workspaceFolder}"
+  },
+  "vim.handleKeys": {
+    "<C-c>": false,
+    "<C-v>": false,
+    "<C-x>": false
+  },
+  "vim.insertModeKeyBindings": [
+    {
+      "after": [
+        "<Esc>"
+      ],
+      "before": [
+        "i",
+        "i"
+      ]
+    },
+    {
+      "before": [
+        "<C-c>"
+      ],
+      "commands": [
+        "editor.action.clipboardCopyAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-v>"
+      ],
+      "commands": [
+        "editor.action.clipboardPasteAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-x>"
+      ],
+      "commands": [
+        "editor.action.clipboardCutAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-a>"
+      ],
+      "commands": [
+        "editor.action.selectAll"
+      ]
+    }
+  ],
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "after": [
+        "g",
+        "g",
+        "V",
+        "G"
+      ],
+      "before": [
+        "<leader>",
+        "a"
+      ]
+    },
+    {
+      "before": [
+        "<C-h>"
+      ],
+      "commands": [
+        "editor.action.startFindReplaceAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-v>"
+      ],
+      "commands": [
+        "editor.action.clipboardPasteAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-a>"
+      ],
+      "commands": [
+        "editor.action.selectAll"
+      ]
+    }
+  ],
+  "vim.useSystemClipboard": true,
+  "vim.visualModeKeyBindingsNonRecursive": [
+    {
+      "after": [
+        "\"",
+        "+",
+        "y"
+      ],
+      "before": [
+        "Y"
+      ]
+    },
+    {
+      "before": [
+        "<C-h>"
+      ],
+      "commands": [
+        "editor.action.startFindReplaceAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-c>"
+      ],
+      "commands": [
+        "editor.action.clipboardCopyAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-x>"
+      ],
+      "commands": [
+        "editor.action.clipboardCutAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-v>"
+      ],
+      "commands": [
+        "editor.action.clipboardPasteAction"
+      ]
+    },
+    {
+      "before": [
+        "<C-a>"
+      ],
+      "commands": [
+        "editor.action.selectAll"
+      ]
+    }
+  ],
+  "workbench.colorTheme": "Omarchy"
+}
