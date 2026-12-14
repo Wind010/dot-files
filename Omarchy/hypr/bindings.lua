@@ -27,3 +27,13 @@
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, "omarchy-shell shell toggle omarchy.emojis")
+
+-- Scrolling layout: reset every column on the workspace to half the screen.
+-- Fixes side gaps after maximize/resize leaves a column off 0.5.
+-- Does nothing on dwindle workspaces (colresize is scrolling-only and errors there).
+o.bind("SUPER + CTRL + code:19", "Equalize scrolling columns", function()
+  local workspace = hl.get_active_workspace()
+  if workspace and workspace.tiled_layout == "scrolling" then
+    hl.dispatch(hl.dsp.layout("colresize all 0.5"))
+  end
+end)

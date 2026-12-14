@@ -10,6 +10,7 @@ LINK_PATHS=(
     "$HOME/.zshrc"
     "$HOME/.config/tmux/tmux.conf"
     "$HOME/.config/kitty/kitty.conf"
+    "$HOME/.config/atuin/config.toml"
 )
 
 TARGET_PATHS=(
@@ -18,6 +19,7 @@ TARGET_PATHS=(
     ".zshrc"
     "tmux.conf"
     "Terminals/Kitty/kitty.conf"
+    "atuin/config.toml"
 )
 
 case "$(uname)" in

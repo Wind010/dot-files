@@ -1,4 +1,13 @@
 
+# Homebrew (macOS) - must come first so brew-installed tools below are on PATH
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    [[ -x $_brew ]] && eval "$($_brew shellenv)" && break
+done
+unset _brew
+
+# User-local binaries (Debian upstream installs: fzf, nvim, starship, fd -> fdfind)
+export PATH="$HOME/.local/bin:$PATH"
+
 # SSH agent (keychain: pacman -S keychain / brew install keychain)
 # Caches passphrase across shells/logins until reboot or `keychain --clear`
 if command -v keychain >/dev/null 2>&1; then
@@ -8,7 +17,7 @@ fi
 # GO
 export PATH="$HOME/go/bin:$PATH"
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
-export PATH="/home/wind/.cargo/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 # Secrets
 if [ -f "$HOME/.secrets" ]; then
@@ -40,10 +49,11 @@ export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --follow --exc
 # RipGrep (rg)
 # brew install ripgrep
 
-# brew install atuin
-
 # FZF
 # brew install fzf
+# Key bindings (Ctrl+T, Alt+C, Ctrl+R) + completion. Needs fzf >= 0.48.
+# Atuin is initialised later and takes over Ctrl+R.
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh 2>/dev/null)
 
 
 # history setup
@@ -96,11 +106,6 @@ zinit light zsh-users/zsh-autosuggestions # Asynchronous inline text suggestions
 zinit light zdharma-continuum/fast-syntax-highlighting # Feature-rich, highly-optimized Zsh syntax highlighting
 
 
-# Atuin history
-zinit ice wait lucid as"command" from"gh-r" bpick"atuin-*.tar.gz~*server*" mv"atuin*/atuin -> atuin" atclone"./atuin init zsh > init.zsh; ./atuin gen-completions --shell zsh > _atuin" atpull"%atclone" src"init.zsh"
-zinit light atuinsh/atuin
-
-
 # Fzf-tab
 # Give fzf-tab a clean, modern boundary layout
 zstyle ':fzf-tab:*' fzf-flags --preview-window=hidden:wrap
@@ -124,10 +129,9 @@ zinit snippet OMZP::brew   # Homebrew completions
 zinit snippet OMZP::direnv # Auto-load .envrc files
 zinit snippet OMZP::eza    # ls replacement with icons/git status
 
-# Atuin - synced shell history (load last)
-eval "$(atuin init zsh)" # Installed from Homebrew
-export PATH="/opt/homebrew/bin:$PATH"
-eval "$(atuin init zsh)" # Installed from Homebrew or Pacman
+# Atuin - synced shell history (load after fzf + zsh-autosuggestions so it owns Ctrl+R / Up)
+# Config: ~/.config/atuin/config.toml -> dotfiles/atuin/config.toml
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh)"
 
 # lean-ctx shell hook — begin
 if [ -f "/home/wind/.config/lean-ctx/shell-hook.zsh" ]; then

@@ -1,62 +1,56 @@
 # Tools
 
-https://github.com/junegunn/fzf
-https://github.com/sharkdp/fd
-https://github.com/BurntSushi/ripgrep
-https://github.com/cheat/cheat/
-https://github.com/denisidoro/navi
+Everything `.zshrc` / `Microsoft.Powershell_profile.ps1` expect to find.
+
+| Tool | Used for | Link |
+|------|----------|------|
+| zsh + git | shell; zinit self-installs via git on first run | https://github.com/zdharma-continuum/zinit |
+| fzf | fuzzy finder, Ctrl+T / Alt+C, fzf-tab (needs >= 0.48 for `fzf --zsh`) | https://github.com/junegunn/fzf |
+| fd | file finder feeding fzf | https://github.com/sharkdp/fd |
+| ripgrep | fast grep (`rg`) | https://github.com/BurntSushi/ripgrep |
+| atuin | synced shell history, owns Ctrl+R / Up | https://github.com/atuinsh/atuin |
+| eza | `ls` / `ll` aliases, OMZ eza plugin | https://github.com/eza-community/eza |
+| starship | zsh prompt | https://github.com/starship/starship |
+| zoxide | smarter `cd` (`z`) | https://github.com/ajeetdsouza/zoxide |
+| direnv | auto-load `.envrc` (OMZ direnv plugin) | https://github.com/direnv/direnv |
+| keychain | SSH agent / passphrase caching (Linux, macOS) | https://github.com/funtoo/keychain |
+| neovim | `vi` / `vim` aliases | https://github.com/neovim/neovim |
+| go | `~/go/bin` on PATH, `go install` tools | https://go.dev |
+| rust (rustup) | `~/.cargo/bin` on PATH, `cargo install` tools | https://rustup.rs |
+| python3 | `python` alias, `createvenv` / `activate` | https://www.python.org |
+| cheat | cheatsheets | https://github.com/cheat/cheat |
+| navi | interactive cheatsheets | https://github.com/denisidoro/navi |
+| Nerd Font | icons for eza / starship / Terminal-Icons | https://www.nerdfonts.com |
+| mysql-client | macOS only, on PATH via Homebrew | https://formulae.brew.sh/formula/mysql-client |
 
 
-## Linux
+## Install
+
+Each script is safe to re-run; it skips what is already installed and does not touch
+any config files. Link configs afterwards with `create_symlinks.sh` / `create_symlinks_windows.ps1`.
+
+| OS | Command | How tools are installed |
+|----|---------|-------------------------|
+| Arch / Omarchy | `./setup.sh` (or `setup/arch.sh`) | pacman; cheat via `go install` |
+| Debian / Ubuntu | `./setup.sh` (or `setup/debian.sh`) | apt for what's current enough; fzf, neovim, starship from upstream into `~/.local/bin`; atuin, navi, eza via `cargo install` |
+| macOS | `./setup.sh` (or `setup/macos.sh`) | Homebrew (installed if missing); rustup from upstream |
+| Windows | `.\setup\windows.ps1` (PowerShell 7) | winget + PSGallery; cheat via `go install` |
+
+Atuin's own installer (`setup.atuin.sh`) and `atuin setup` are avoided on purpose: both
+append to `~/.zshrc` / `$PROFILE`, which are symlinks into this repo and already init atuin.
+
+SSH agent on Windows: use the built-in `ssh-agent` service instead of keychain
+(`Get-Service ssh-agent | Set-Service -StartupType Automatic; Start-Service ssh-agent`).
 
 
+## Atuin setup (all OSes)
 
-### Arch
+Config lives in `atuin/config.toml`, symlinked to `~/.config/atuin/config.toml` by
+`create_symlinks.sh` / `create_symlinks_windows.ps1` (atuin uses `~/.config/atuin` on every OS).
+
 ```sh
-sudo pacman -S fzf
-sudo pacman -S fd
-sudo pacman -S ripgrep
-go install github.com/cheat/cheat/cmd/cheat@latest
-sudo packman -S navi
+atuin login -u <user>     # first machine: atuin register -u <user> -e <email>
+atuin import auto         # pull in existing shell history
+atuin sync
 ```
-
-
-### Debian
-```sh
-sudo apt install fzf
-sudo apt install fd
-sudo apt install ripgrep
-go install github.com/cheat/cheat/cmd/cheat@latest
-sudo apt isntall navi
-```
-
-## MacOS
-
-```sh
-brew install fzf
-brew install fd
-brew install ripgrep
-brew install cheat
-brew install navi
-```
-
-
-## Windows
-
-```powershell
-winget install JanDeDobbeleer.OhMyPosh --source winget
-
-Install-Module posh-git -Scope CurrentUser -Force
-
-Install-Module -Name Terminal-Icons -Repository PSGallery -Force
-
-Install-Module -Name Z -Force
-
-Install-Module -Name PSReadLine -AllowPrerelease -Scope CurrentUser -Force -SkipPublisherCheck
-
-Install-Module -Name PSFzf -Scope CurrentUser -Force
-
-go install github.com/cheat/cheat/cmd/cheat@latest
-
-
-```
+Use the same encryption key on every machine (`atuin key` on the first one prints it).

@@ -15,7 +15,14 @@ Import-Module Z
 Set-PSReadLineOption -PredictionSource History
 
 # Install-Module -Name PSFzf -Scope CurrentUser -Force
-Set-PsFzfOption -PsReadLineChordProvider 'Ctrl+f' -PSReadLineChordReverseHistory 'Ctrl+r'
+# Ctrl+r is left to Atuin (below)
+Set-PsFzfOption -PsReadLineChordProvider 'Ctrl+f'
+
+# Atuin - synced shell history (load after PSReadLine/PSFzf so it owns Ctrl+r / Up)
+# Config: ~\.config\atuin\config.toml -> dotfiles\atuin\config.toml
+if (Get-Command atuin -ErrorAction SilentlyContinue) {
+    atuin init powershell | Out-String | Invoke-Expression
+}
 
 # Aliases
 Set-Alias vim nvim
